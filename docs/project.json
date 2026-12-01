@@ -1,0 +1,19 @@
+{
+  "name": "Smart Predictive Maintenance System",
+  "tagline": "Wireless sensor nodes that flag motor faults before they cause a breakdown",
+  "category": "Industrial IoT",
+  "status": "Built & Tested",
+  "date": "Dec 2025",
+  "rev": "REV 1.0",
+  "stats": [["3", "sensor nodes"], ["ESP-NOW", "wireless link"], ["Paper", "Intl. Conference on STEM"]],
+  "tech": ["ESP32-C3", "ESP32", "STM32", "TMP117", "ESP-NOW", "UART", "TFT", "Firebase"],
+  "chip": {"mcu": "ESP32", "inputs": [], "outputs": []},
+  "architecture": {
+    "note": "Machine level → gateway → cloud",
+    "sense": [["Temperature node", "ESP32-C3"], ["Vibration node", "ESP32-C3"], ["Current node", "ESP32-C3"]],
+    "process": [["ESP32 gateway", "ESP-NOW receiver"], ["STM32", "processing over UART"], ["TFT display", "on-site readout"]],
+    "output": [["Buzzer", "local alert"], ["Firebase", "cloud storage"], ["Dashboard", "monitoring, alerts"]],
+    "bars": [["Comms", "ESP-NOW (nodes → gateway) · UART (ESP32 ↔ STM32) · Wi-Fi (cloud)"], ["Power", "‹add supply details›"]]
+  },
+  "placeholders": {}
+}

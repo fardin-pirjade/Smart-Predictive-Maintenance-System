@@ -37,7 +37,9 @@ int16_t readTempRaw() {
   Wire.write(TEMP_REG);
   Wire.endTransmission(false);
   Wire.requestFrom(TMP117_ADDR, 2);
-  return (Wire.read() << 8) | Wire.read();
+  uint8_t msb = Wire.read();   // read MSB first, then LSB (fixed order)
+  uint8_t lsb = Wire.read();
+  return (int16_t)((msb << 8) | lsb);
 }
 
 void setup() {
@@ -74,70 +76,6 @@ void loop() {
         sendOnAllChannels();
 
         tempSum = 0.0;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
         sampleCount = 0;
         windowStart = millis();
     }

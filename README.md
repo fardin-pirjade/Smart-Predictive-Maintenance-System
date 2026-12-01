@@ -1,7 +1,46 @@
 # Smart Predictive Maintenance System
 
-Documentation in progress. Firmware sketches are in [`firmware/`](firmware/).
+> Full documentation in progress. Photos, CAD files and results will be added soon.
 
-Wi-Fi credentials have been replaced with `YOUR_WIFI_SSID` / `YOUR_WIFI_PASSWORD`; set your own before flashing.
+Low-cost industrial IoT system that monitors a motor's **temperature, vibration and current** and flags faults before they cause a breakdown.
+
+<p align="center"><img src="docs/assets/system-architecture.png" width="70%" alt="System architecture: ESP32-C3 sensor nodes, ESP-NOW, ESP32 + STM32 gateway, Firebase, backend, Isolation Forest model, dashboard"/></p>
+
+## Development Stages
+
+| Stage | Hardware | Summary |
+|---|---|---|
+| **Prototype** | TI **Tiva C EK-TM4C123GXL** LaunchPad (ARM Cortex-M4F) + ESP32 | Wired sensors, single controller, local web dashboard on the ESP32 |
+| **Final system** | ESP32-C3 sensor nodes → ESP32 + STM32 gateway | Wireless nodes over ESP-NOW with edge preprocessing, gateway with TFT and buzzer, cloud upload and anomaly detection |
+
+## Firmware
+
+| Folder | Stage | What it does |
+|---|---|---|
+| [`final/PdM_xiao_code`](firmware/final/PdM_xiao_code) | Final | ESP32-C3 temperature node: reads a TMP117 over I²C, averages over a 5 s window and sends the result over ESP-NOW |
+| [`final/PDM_ESP32_new`](firmware/final/PDM_ESP32_new) | Final | ESP32 gateway: receives ESP-NOW packets from 3 nodes, forwards them to the STM32 over UART, shows the result on a TFT |
+| [`final/Pdm_Esp32_test`](firmware/final/Pdm_Esp32_test) | Final | UART link test between the ESP32 gateway and the STM32 |
+| [`prototype/PdM`](firmware/prototype/PdM) | Prototype | MPU6050 vibration, DS18B20 temperature and ACS712 current, buzzer alarm, live web dashboard served by the ESP32 |
+| [`prototype/PdM_Final`](firmware/prototype/PdM_Final) | Prototype | Extended prototype: status LEDs, Normal / Warning / Failed counters, redesigned dashboard |
+| [`experiments/PdM_ML_Model_Test`](firmware/experiments/PdM_ML_Model_Test) | Experiment | TensorFlow Lite Micro inference test on the ESP32 with sample inputs (needs `model_data.h`, not included) |
+
+Wi-Fi credentials are replaced with `YOUR_WIFI_SSID` / `YOUR_WIFI_PASSWORD`; set your own before flashing.
+
+## Repository Structure
+
+```
+├── firmware/
+│   ├── final/          ESP32-C3 sensor node, ESP32 gateway, UART test
+│   ├── prototype/      single-board prototype with web dashboard
+│   └── experiments/    TinyML inference test
+├── hardware/
+│   ├── kicad/          KiCad project files
+│   └── outputs/        schematic.pdf · gerbers.zip · bom.csv
+├── software/           cloud, backend, ML model and dashboard
+├── docs/
+│   ├── assets/         architecture diagram, photos, renders
+│   └── project.json    banner and diagram content
+└── tools/              make_assets.py
+```
 
 ← [Back to profile](https://github.com/fardin-pirjade)
