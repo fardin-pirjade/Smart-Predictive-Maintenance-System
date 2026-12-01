@@ -41,6 +41,19 @@ Wireless sensor nodes in 3D-printed housings mount directly on DC gear motors an
 </tr>
 </table>
 
+### Mechanical Design
+
+Enclosures for the edge gateway and the three sensor nodes were designed in Onshape and 3D-printed. Each node housing has a snap-fit lid and is labelled with what it reports (*Temp Mean*, *Vib RMS*, *Current RMS*). STEP and STL files are in [`hardware/mechanical`](hardware/mechanical); click an STL on GitHub to view it in 3D.
+
+<table>
+<tr>
+<td width="25%" align="center"><img src="docs/assets/cad/main-system.png" width="100%" alt="Edge gateway enclosure"/><br/><sub>Edge gateway</sub></td>
+<td width="25%" align="center"><img src="docs/assets/cad/temperature-node.png" width="100%" alt="Temperature node housing"/><br/><sub>Temperature node</sub></td>
+<td width="25%" align="center"><img src="docs/assets/cad/vibration-node.png" width="100%" alt="Vibration node housing"/><br/><sub>Vibration node</sub></td>
+<td width="25%" align="center"><img src="docs/assets/cad/current-node.png" width="100%" alt="Current node housing"/><br/><sub>Current node</sub></td>
+</tr>
+</table>
+
 ## Firmware
 
 | Folder | Stage | What it does |
@@ -63,6 +76,7 @@ Wi-Fi credentials are replaced with `YOUR_WIFI_SSID` / `YOUR_WIFI_PASSWORD`; set
 │   └── experiments/    TinyML inference test
 ├── hardware/
 │   ├── kicad/          KiCad project files
+│   ├── mechanical/     enclosure CAD: step/ and stl/
 │   └── outputs/        schematic.pdf · gerbers.zip · bom.csv
 ├── software/           cloud, backend, ML model and dashboard
 ├── docs/
