@@ -24,6 +24,23 @@ Stripboard build with the Tiva C LaunchPad and an ESP32, a DS18B20 temperature p
 </tr>
 </table>
 
+### Final System
+
+Wireless sensor nodes in 3D-printed housings mount directly on DC gear motors and send temperature, vibration and current readings over ESP-NOW. The edge gateway, in its own 3D-printed enclosure, shows live vibration (mm/s RMS), temperature (°C) and current (mA RMS) on a TFT display, raises on-screen warnings such as *Motor load increasing* and drives a local buzzer. A speed controller with a potentiometer varies the motor load for testing. Data flows to the cloud and on to the web dashboard for health scoring, anomaly alerts and trend analysis.
+
+<p align="center"><img src="docs/assets/final/final-hardware.jpg" width="85%" alt="Final system: 3D-printed edge gateway with TFT display, ESP32-C3 sensor nodes mounted on DC motors, speed controller and web dashboard on a laptop"/></p>
+<p align="center"><sub>Edge gateway with TFT, sensor nodes on the motors, and the web dashboard</sub></p>
+
+**Web dashboard** (built by teammates): overall health score, live sensor data with thresholds, predicted failure modes with probabilities, maintenance history, and trend forecasts.
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/assets/final/final-dashboard.jpg" width="100%" alt="Dashboard: device health, live sensor data and active alerts"/><p align="center"><sub>Dashboard and alerts</sub></p></td>
+<td width="33%" valign="top"><img src="docs/assets/final/final-device-detail.jpg" width="100%" alt="Device detail: real-time features, maintenance history and trend forecasts"/><p align="center"><sub>Device detail and forecasts</sub></p></td>
+<td width="33%" valign="top"><img src="docs/assets/final/final-analytics.jpg" width="100%" alt="Analytics: sensor trends, heatmaps and trend analysis"/><p align="center"><sub>Analytics</sub></p></td>
+</tr>
+</table>
+
 ## Firmware
 
 | Folder | Stage | What it does |
