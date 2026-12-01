@@ -13,6 +13,17 @@ Low-cost industrial IoT system that monitors a motor's **temperature, vibration 
 | **Prototype** | TI **Tiva C EK-TM4C123GXL** LaunchPad (ARM Cortex-M4F) + ESP32 | Wired sensors, single controller, local web dashboard on the ESP32 |
 | **Final system** | ESP32-C3 sensor nodes → ESP32 + STM32 gateway | Wireless nodes over ESP-NOW with edge preprocessing, gateway with TFT and buzzer, cloud upload and anomaly detection |
 
+### Prototype
+
+Stripboard build with the Tiva C LaunchPad and an ESP32, a DS18B20 temperature probe, an ACS712 current sensor and an MPU6050 accelerometer on a small DC motor with a fan as the test load. Green, yellow and red LEDs and a buzzer give local status. The ESP32 serves a live dashboard showing vibration, temperature and current with a Normal / Warning / Failed status.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/prototype/prototype-hardware.jpg" width="100%" alt="Prototype hardware: Tiva C LaunchPad, ESP32, sensors and test motor on stripboard"/><p align="center"><sub>Prototype hardware</sub></p></td>
+<td width="50%"><img src="docs/assets/prototype/prototype-dashboard.jpg" width="100%" alt="Prototype live dashboard: system status, vibration, temperature and current charts"/><p align="center"><sub>Live dashboard served by the ESP32</sub></p></td>
+</tr>
+</table>
+
 ## Firmware
 
 | Folder | Stage | What it does |
