@@ -1,0 +1,6 @@
+# local secrets and build output
+secrets.h
+build/
+*.bin
+*.elf
+.vscode/
